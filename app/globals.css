@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0b0d12;
+  --foreground: #e6e8ee;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Pulsating glow on nodes that are currently executing */
+@keyframes py-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.55), 0 0 16px 2px rgba(139, 92, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.85), 0 0 30px 8px rgba(139, 92, 246, 0.5);
+  }
+}
+
+.py-node-running {
+  animation: py-glow 1.4s ease-in-out infinite;
+  border-color: rgba(139, 92, 246, 0.7) !important;
+}
+
+/* Animated edges (color comes from each edge's stroke) */
+.react-flow__edge-path {
+  stroke-width: 2.5;
+}
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 5;
+  animation: dashdraw 0.55s linear infinite;
+}
+@keyframes dashdraw {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+/* ---- Light (Galaxy.ai) canvas theming ---- */
+.py-canvas .react-flow__controls {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+.py-canvas .react-flow__controls-button {
+  background: #ffffff;
+  border-bottom: 1px solid #eef0f3;
+  color: #4b5563;
+}
+.py-canvas .react-flow__controls-button:hover {
+  background: #f3f4f6;
+}
+.py-canvas .react-flow__controls-button svg {
+  fill: #4b5563;
+}
+.py-canvas .react-flow__minimap {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+.py-canvas .react-flow__handle {
+  transition: transform 0.12s ease;
+}
+.py-canvas .react-flow__handle:hover {
+  transform: translateY(-50%) scale(1.25);
+}

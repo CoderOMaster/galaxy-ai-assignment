@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -p \"require\\('@trigger.dev/sdk/package.json'\\).version\")",
+      "Bash(grep -iE \"task|orchestrate|crop|gemini|error|warn.*task|detected|Failed to|deploy\" /tmp/py-trigger.log | grep -viE \"deprecated|not found|latest CLI|consider updating\" | tail -20; echo \"--- lines total ---\"; wc -l /tmp/py-trigger.log)",
+      "Read(//private/tmp/**)",
+      "Bash(curl -s -o /dev/null -w \"final_status=%{http_code} num_redirects=%{num_redirects} url=%{url_effective}\\\\n\" -L \"http://localhost:3001/dashboard\")",
+      "Bash(curl -s -o /dev/null -w \"status=%{http_code} redirect=%{redirect_url}\\\\n\" \"http://localhost:3001/dashboard\")"
+    ]
+  }
+}
